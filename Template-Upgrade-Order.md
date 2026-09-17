@@ -1,0 +1,159 @@
+# RISC-V org — docs-spec-template upgrade order
+
+**Status: draft for discussion.** Wave assignments are proposals based on a
+repository scan, not commitments — each one needs the owning task group to
+confirm timing against its own milestones.
+
+Scope: all 94 non-archived repositories in `github.com/riscv` as of 2026-09-17.
+Ordered by when they should be migrated to `docs-spec-template` (ARC PDF +
+Antora content source). Repos with no documentation build are listed last as
+"no action".
+
+Toolchain legend:
+- **T4** — current template (`ARC_SUBMISSION.md`, `validate-content-source.yml`, `version-bot.yml`, `modules/ROOT/pages/`)
+- **T3** — recent template fork: `src/*.adoc`, `build-pdf.yml`, pre-commit, CHANGELOG/GOVERNANCE/MAINTAINERS
+- **T2** — old template fork: chapter `.adoc` files at repo root, `build-pdf.yml` only
+- **ISA** — ISA-manual pipeline: `isa-build.yml`, `merge-and-release.yml`, its own `antora.yml`
+- **X** — bespoke or generated build
+
+## Wave 0 — toolchain (must land before anything else)
+
+| # | Repo | Toolchain | Note |
+|---|---|---|---|
+| — | docs-spec-template | T4 | The template. Fix the `nav.adoc` ↔ central `numbering_rules` drift (playbook says lines 7–8; `main` nav has chapters at 16–17) before seeding anyone. |
+| — | docs-resources | — | Shared submodule: fonts, themes, `global-config.adoc`. Unblocks every wave. |
+| — | docs-dev-guide | T4 | Already on the template; doubles as the authoring docs migrators read. |
+| — | fake-spec, spec-template-test, template-guinea-pig, template-pippin | T4 | Sandboxes. Rehearse each wave's steps here first. |
+
+## Wave 1 — pilots (T3, active, unratified, small)
+
+| # | Repo | Toolchain | Last push / latest tag | Why this slot |
+|---|---|---|---|---|
+| 1 | riscv-performance-event-sampling | T3, 6 `src/` adoc | 2026-04-28 · v0.6.0 | Closest to the template (Makefile differs ~120 lines). Real semver tags exercise `release-info.sh`. wavedrom ×12 + latexmath test the site extensions. Low churn, 2 open PRs. Caveat: `body.adoc` holds 3 PDF chapters, so the page split must follow PDF chapter boundaries. |
+| 2 | riscv-memory-tagging | T3, 7 `src/` adoc | 2026-08-20 · v0.5.0 | First repo maintained by someone outside the docs team — the real test of `MIGRATION.md`. Uses `cite:` ×6 with its own `mte.bib`, so it exercises `asamBibliography`. |
+| 3 | riscv-spec-barrier | T3 + Vale, 6 `src/` adoc | 2026-05-25 · no tags | Tiny, already Vale-linted. Covers the "no tags yet" path that the other two can't. |
+
+## Wave 2 — already published from a hand-rolled `-antora` branch
+
+These already appear on antora.riscv.org via bespoke branches. Migrating them
+retires those branches and puts the site version under `version-bot`.
+
+| # | Repo | Toolchain | Site branch today | Why this slot |
+|---|---|---|---|---|
+| 4 | riscv-glossary | T3 + Vale | `antora-refactor` (dev only) | Half-migrated already, 5 `src/` files, active. Finish it rather than leave a third pattern in the org. |
+| 5 | riscv-aia | T3, 13 `src/` adoc | `v20250312-antora` | Published, moderately active, clean `src/` layout. |
+| 6 | riscv-plic-spec | T2, 5 root adoc | `v1.0.0-antora` | Published and ratified at 1.0; migration is mostly restructuring, no release pressure. |
+| 7 | riscv-debug-spec | T2 + generators, 13 root adoc | `v1.0-antora` | Published, high traffic (529 stars), but has C/Python register generators in the build. Budget real time. |
+
+## Wave 3 — active T3 forks, unratified
+
+| # | Repo | Toolchain | Last push / latest tag | Why this slot |
+|---|---|---|---|---|
+| 8 | riscv-pqc | T3, 6 `src/` adoc | 2026-09-16 · v0.1 | Early in its lifecycle — migrating now means every release it ever ships is ARC-compliant. |
+| 9 | riscv-high-assurance-cryptography | T3, 15 `src/` adoc | 2026-09-17 · v0.7.1 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
+| 10 | composable-custom-extensions | T3, 17 `src/` adoc | 2026-08-19 · no tags | Active, no tags yet, so no tag-continuity risk. Largest Wave 3 content set. |
+| 11 | riscv-fast-interrupt | T3, 6 `src/` adoc | 2026-09-15 · v0.20 | 300 stars and 85 commits/yr, but: default branch is `master`, uses `bytefield`, ships assembly handlers, ~100 minutes PDFs and a separate test plan. Do it only after Waves 1–2 prove the process. |
+| 12 | sig-functional-safety-whitepaper | T3, 23 `src/` adoc | 2026-09-07 · v1.0.0-prerelease | Whitepaper, not a spec — ARC milestones don't apply, so confirm which template mode it should use ("doc" mode). |
+| 13 | riscv-ame | X (`.erb` generated from riscv-unified-db) | 2026-07-01 | Content is generated, not authored. Needs a decision on how generation and the page split coexist before any migration. |
+| 14 | riscv-security-model | X (`build-pdf.yml`, `specification/` dir, no Makefile) | 2026-09-17 | Very active (62 commits/yr) but doesn't follow the template layout at all. Effectively a re-seed. |
+| 15 | riscv-spmp | X (`Makefile.include`, multi-spec dirs) | 2026-09-01 · v1.0.0-rc5 | Builds several specs from one repo — the template assumes one. Resolve that first. |
+
+## Wave 4 — active T2 (root-level chapters), unratified
+
+Each needs a file restructure into `modules/ROOT/pages/` plus the template
+scaffolding, so they're slower than Wave 3 per repo.
+
+| # | Repo | Last push / latest tag | Note |
+|---|---|---|---|
+| 16 | riscv-smmtt | 2026-09-17 · `vv0.9.0` | Most active T2 repo (100 commits/yr), 16 root adoc files. Fix the malformed `vv0.9.0` tag as part of the move — `release-info.sh` will trip on it. |
+| 17 | riscv-p-spec | 2026-09-17 · draft-2026-08-23 | Active, 180 stars, date-stamped draft tags that don't fit the ARC scheme. |
+| 18 | riscv-control-transfer-records | 2026-03-10 · v1.0.0_rc2 | Mid-ratification (rc2), 8 root files. Time it between release candidates. |
+| 19 | riscv-ssrastraps | 2026-03-06 · no tags | No tags yet, 7 root files. Straightforward. |
+| 20 | riscv-ssdtso | 2026-03-06 · v1.0-draft3 | Still in draft, 9 root files. |
+| 21 | riscv-dot-product | 2026-03-10 · v0.0.1 | Early tags, 9 root files. |
+| 22 | riscv-performance-events | 2026-03-07 · v0.1.0 | Early tags, 7 root files, has `event_files/` data to carry over. |
+| 23 | riscv-j-extension | 2026-03-06 · pointer-masking-v1.0.0-rc4 | 197 stars, working draft, gap-analysis material alongside the spec. |
+| 24 | riscv-smbios | 2026-03-07 · v1.0 | Small (6 root files), ratified, low churn. |
+| 25 | riscv-crypto | 2026-03-07 | No `docs-resources`; bespoke `vector_build-pdf.yml` plus RTL/Sail/test trees. Doc portion only. |
+
+## Wave 5 — ratified or dormant T2/T3 (lowest value, do opportunistically)
+
+The versioning policy is forward-looking, so these gain nothing until they cut
+another release. Migrate when a TG reopens one.
+
+| # | Repo | Latest tag | Toolchain |
+|---|---|---|---|
+| 26 | riscv-zalasr | v1.0 | T2 |
+| 27 | riscv-ssqosid | v1.0 | T2 |
+| 28 | riscv-zabha | v1.0.0 | T3 |
+| 29 | riscv-double-trap | v1.0 | T3 |
+| 30 | riscv-svvptc | v1.0 | T2 |
+| 31 | riscv-zaamo-zalrsc | v1.0.0 | T2 |
+| 32 | riscv-b | v1.0.0 | T2 |
+| 33 | riscv-bfloat16 | commit-hash tag | T2 |
+| 34 | riscv-bitmanip | — | X, last touched 2024 |
+| 35 | riscv-cfi | v1.0 | T3 — **archive instead**; its own description says it's folded into the ISA manual |
+
+## Wave 6 — ISA-manual family (policy decision, not a migration)
+
+These already build with `isa-build.yml` + their own `antora.yml` and are
+published through a different path. Decide whether they adopt the template at
+all before scheduling any of them.
+
+| # | Repo | Note |
+|---|---|---|
+| 36 | riscv-isa-manual | The source of the pattern; 4817 stars, on the central site under three version branches. |
+| 37 | riscv-cheri | Large, active, own `Makefile.cheri`. |
+| 38 | riscv-attached-matrix-extension | Active, v0.51. |
+| 39 | integrated-matrix-extension | Active, v0.9.0. |
+| 40 | riscv-vme | Active. |
+| 41 | zibi | Active, v0.6. |
+| 42 | riscv-zilx | Active fast-track. |
+| 43 | integer-vector-absolute-difference | Active, v0.9. |
+| 44 | riscv-rvm-profile | Active, no tags. |
+| 45 | riscv-sscpuutil | Active fast-track. |
+| 46 | riscv-worlds | isa-build, no `antora.yml`. |
+| 47 | riscv-memory-protection-hypervisor | isa-build, no `antora.yml`. |
+| 48 | self-hosted-trace | isa-build, no `antora.yml`. |
+| 49 | sdtrigpend | isa-build, no `antora.yml`. |
+| 50 | sdtrigepm | isa-build, no `antora.yml`. |
+| 51 | ft-trigger-delegation | isa-build, no `antora.yml`. |
+| 52 | riscv-timing-fences | isa-build, no `antora.yml`. |
+
+## Wave 7 — other document repos, separate track
+
+| # | Repo | Note |
+|---|---|---|
+| 53 | whitepapers | Members-only; per-paper PDF workflows. Candidate for template "doc" mode, not spec mode. |
+| 54 | riscv-library | Front-matter pages for the RISC-V Library; already an Antora component. |
+| 55 | guides | RISC-V International guides — no build today. |
+| 56 | riscv-optimization | Optimization guide — no build today. |
+| 57 | virtual-memory | Single stray adoc. |
+
+## No action — not documentation repos
+
+Tooling, dashboards, websites and datasets: `adm-csc-rvcap-upload`,
+`adm-data-agregator`, `adm-extension-proposal`, `adm-leadership-application`,
+`adm-meeting-attendance`, `adm-member-representative`, `adm-riscv-groupsio`,
+`adm-riscv-sde`, `adm-riscv-software-ecosystem`, `adm-riscv-tech-hub`,
+`adm-security-explorer`, `adm-spec-dashboard`, `adm-tc-dashboard`,
+`developer.riscv.org`, `friendly-terminology`, `.github`, `learn`,
+`meta-riscv`, `riscv-arch-test`, `riscv-docs-base-container-image`,
+`riscv-isa-explorer`, `riscv-opcodes`, `riscv-tech-calendar`,
+`riscv-test-env`, `riscv-tsc-priorities`, `riscv-tsc-priorities-responses`,
+`riscv-unified-db`, `sail-riscv`.
+
+Personal or stale forks — confirm then archive: `riscv-isa-manual-dmitry`,
+`kersten2`.
+
+## Cross-cutting work, per wave
+
+1. Every migrated repo needs a `content.sources` entry **and** a
+   `numbering_rules` entry in `riscv-admin/antora-dev.riscv.org`, then prod.
+   The rule is line-coupled to `nav.adoc`, so derive the chapter numbers from
+   the PDF and translate them to nav line numbers at merge time.
+2. Repos with non-semver or malformed tags (`vv0.9.0`, `draft-2026-08-23`,
+   commit-hash tags) need a tag decision before `release-info.sh` runs.
+3. `riscv-non-isa/*` is out of scope here but holds most of the central site's
+   current content sources (iommu, sbi-doc, trace-spec, server-platform, brs,
+   uefi, rpmi, …). Plan an equivalent pass once Wave 1 is proven.
