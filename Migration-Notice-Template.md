@@ -16,7 +16,7 @@ Hello maintainers,
 
 The RISC-V Technical Team is migrating the specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
 
-**The Documentation Task Group will perform the migration work for this repository.** You will receive a pull request (or a stacked set of pull requests) containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to, review the PR, and approve and merge it.
+**The Technical Team will perform the migration work for this repository.** You will receive a pull request (or a stacked set of pull requests) containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to, review the PR, and approve and merge it.
 
 ## Why is this happening?
 
