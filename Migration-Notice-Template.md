@@ -58,22 +58,10 @@ There are a few things we need the repository maintainers to take care of:
 1. **Confirm the specification short name.**
    The `<spec-short>` used in generated PDF filenames is currently set to `{{SPEC_SHORT}}`. Please let us know if this is incorrect.
 
-2. **Update two one-time repository settings.**
-   These settings require repository admin access to `{{REPO}}`:
-
-   * **Settings → Actions → General → Workflow permissions** → enable **Allow GitHub Actions to create and approve pull requests**.
-   * **Settings → Pages → Build and deployment → Source** → select **GitHub Actions**.
-
-   The Pages setting should be updated before the migration changes are pushed to `main`. The `publish-site.yml` workflow runs on every push, not only on release tags.
-
-   Please set the Pages source directly to **GitHub Actions** rather than first selecting **Deploy from a branch**. GitHub's built-in Pages build can otherwise run alongside the Actions deployment and potentially overwrite the generated site.
-
-   These settings require repository-admin access and cannot be completed by the migration workflow. If the Documentation Task Group does not have the required access, please let us know and we will leave these steps for your team.
-
-3. **Review the migration PR.**
+2. **Review the migration PR.**
    We will open a PR containing the migration changes. Please review the changes, raise any questions or concerns, and approve and merge the PR when you are satisfied with the migration.
 
-4. **Let us know about repository-specific concerns.**
+3. **Let us know about repository-specific concerns.**
    If your repository is in a freeze, preparing for an ARC review, or has another constraint that could affect the migration, please let us know. We can work with you to make sure the migration does not interfere with your current work.
 
 ## Reference material
