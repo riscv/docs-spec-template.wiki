@@ -14,71 +14,75 @@ To copy the raw Markdown rather than the rendered page, open this page's **Edit*
 
 Hello maintainers,
 
-The RISC-V Technical Team is migrating the specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
+The RISC-V Technical Team is migrating the specification repositories under riscv/* and riscv-non-isa/* to the current version of [[docs-spec-template](https://github.com/riscv/docs-spec-template)](https://github.com/riscv/docs-spec-template).
 
-**The Technical Team will perform the migration work for this repository.** You will receive a pull request (or a stacked set of pull requests) containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to, review the PR, and approve and merge it.
+The Technical Team will perform the migration work for this repository. You will receive a pull request (or a stacked set of pull requests) containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to, review the PR, and approve and merge it.
 
-## Why is this happening?
+### Why is this happening?
 
 There are three main reasons for moving repositories to the current template.
 
-**1. ARC now requires compliant submission artifacts.** The Architecture Review Committee requires every spec submitted for review to be a link to a GitHub tag whose release carries a compiled PDF named `<spec-short>-v<MAJOR>.<MINOR>-<YYYYMMDD>.pdf`, with a title page that matches the filename and the tag. Repositories using the old template may produce PDFs that do not meet these requirements.
+1. ARC now requires compliant submission artifacts. The Architecture Review Committee requires every spec submitted for review to be a link to a GitHub tag whose release carries a compiled PDF named <spec-short>-v<MAJOR>.<MINOR>-<YYYYMMDD>.pdf, with a title page that matches the filename and the tag. Repositories using the old template may produce PDFs that do not meet these requirements.
 
-**2. The current template aligns repositories with RISC-V versioning policies and procedures.** This includes the version-to-milestone mapping and the specification development lifecycle documented in the [[RISC-V Specification Development Table](https://riscv.atlassian.net/wiki/spaces/TAXX/pages/165150894/Policies+Procedures#RISC-V_Spec_Dev_Table)](https://riscv.atlassian.net/wiki/spaces/TAXX/pages/165150894/Policies+Procedures#RISC-V_Spec_Dev_Table).
+2. The current template aligns repositories with RISC-V versioning policies and procedures. This includes the version-to-milestone mapping and the specification development lifecycle documented in the [[RISC-V Specification Development Table](https://riscv.atlassian.net/wiki/spaces/TAXX/pages/165150894/Policies+Procedures#RISC-V_Spec_Dev_Table)](https://riscv.atlassian.net/wiki/spaces/TAXX/pages/165150894/Policies+Procedures#RISC-V_Spec_Dev_Table).
 
-After migration, the Git tag becomes the authoritative source for the specification version and lifecycle phase. The PDF title page, published HTML, and `SPEC_STATE.md` are generated from that information, keeping them consistent with each other and with RISC-V policy.
+After migration, the Git tag becomes the authoritative source for the specification version and lifecycle phase. The PDF title page, published HTML, and SPEC_STATE.md are generated from that information, keeping them consistent with each other and with RISC-V policy.
 
-**3. Specifications are now published as HTML on docs.riscv.org.** The central Antora site consumes each specification repository directly as a content source. The current template is designed so that the same source content produces both the PDF and the HTML site.
+3. Specifications are now published as HTML on docs.riscv.org. The central Antora site consumes each specification repository directly as a content source. The current template is designed so that the same source content produces both the PDF and the HTML site.
 
 The result is a simpler publishing workflow: the Git tag establishes the version, and the build system derives the PDF filename, title page, revision information, site version, and milestone state from it.
 
-## What will change in this repository?
+### What will change in this repository?
 
 The Technical Team will make the necessary changes as part of the migration. Depending on the current structure of the repository, these may include:
 
-* `scripts/release-info.sh` becomes the source of truth for the specification version and lifecycle phase, using decimal version comparison so that versions such as `v0.8` correctly sort above `v0.61`.
-* The PDF build generates an ARC-compliant filename and title page automatically, eliminating manual renaming.
-* Content moves into the Antora layout under `modules/ROOT/pages/`.
-* If the specification is currently contained in a single large `.adoc` file, the migration may split that content into separate topic or chapter files. This makes the content easier to publish, navigate, and maintain in the Antora site. **The content itself is not being rewritten as part of this migration.**
-* `src/<spec>.adoc` becomes a thin assembler that brings the Antora page files together for the PDF build.
-* CI gains content-source checks, a version bridge that stamps `antora.yml` from the tag, and a version bot that creates routine `+0.01` releases. Milestone versions remain manual and maintainer-dispatched.
-* The repository will also publish its own GitHub Pages copy of the documentation. This is a standalone copy and does not replace the central site at docs.riscv.org.
+scripts/release-info.sh becomes the source of truth for the specification version and lifecycle phase, using decimal version comparison so that versions such as v0.8 correctly sort above v0.61.
 
-## What will not change?
+The PDF build generates an ARC-compliant filename and title page automatically, eliminating manual renaming.
 
-* **Existing tags and releases will remain unchanged.** No history will be rewritten and no published artifact will be retracted.
-* Your source content remains AsciiDoc.
-* The migration does not change your normal review and merge process.
-* Milestone transitions remain under maintainer control. Automation will create routine versions but will not advance a specification across a milestone gate.
+Content moves into the Antora layout under modules/ROOT/pages/.
 
-## What we need from you
+If the specification is currently contained in a single large .adoc file, the migration may split that content into separate topic or chapter files. This makes the content easier to publish, navigate, and maintain in the Antora site. The content itself is not being rewritten as part of this migration.
+
+src/<spec>.adoc becomes a thin assembler that brings the Antora page files together for the PDF build.
+
+CI gains content-source checks, a version bridge that stamps antora.yml from the tag, and a version bot that creates routine +0.01 releases. Milestone versions remain manual and maintainer-dispatched.
+
+The repository will also publish its own GitHub Pages copy of the documentation. This is a standalone copy and does not replace the central site at docs.riscv.org.
+
+### What will not change?
+
+Existing tags and releases will remain unchanged. No history will be rewritten and no published artifact will be retracted.
+
+Your source content remains AsciiDoc.
+
+The migration does not change your normal review and merge process.
+
+Milestone transitions remain under maintainer control. Automation will create routine versions but will not advance a specification across a milestone gate.
+
+### What we need from you
 
 There are a few things we need the repository maintainers to take care of:
 
-1. **Confirm the specification short name.**
-   The `<spec-short>` used in generated PDF filenames is currently set to `{{SPEC_SHORT}}`. Please let us know if this is incorrect.
+Confirm the specification short name. The <spec-short> used in generated PDF filenames is currently set to {{SPEC_SHORT}}. Please let us know if this is incorrect.
 
-2. **Review the migration PR.**
-   We will open a PR containing the migration changes. Please review the changes, raise any questions or concerns, and approve and merge the PR when you are satisfied with the migration.
+Review the migration PR. We will open a PR containing the migration changes. Please review the changes, raise any questions or concerns, and approve and merge the PR when you are satisfied with the migration.
 
-3. **Let us know about repository-specific concerns.**
-   If your repository is in a freeze, preparing for an ARC review, or has another constraint that could affect the migration, please let us know. We can work with you to make sure the migration does not interfere with your current work.
+Let us know about repository-specific concerns. If your repository is in a freeze, preparing for an ARC review, or has another constraint that could affect the migration, please let us know. We can work with you to make sure the migration does not interfere with your current work.
 
-## Reference material
+### Reference material
 
-The migration documentation is available in the [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template) repository:
+The migration documentation is available in the [[docs-spec-template](https://github.com/riscv/docs-spec-template)](https://github.com/riscv/docs-spec-template) repository:
 
-* [`[ARC_SUBMISSION.md](https://github.com/riscv/docs-spec-template/blob/main/ARC_SUBMISSION.md)`](https://github.com/riscv/docs-spec-template/blob/main/ARC_SUBMISSION.md) — ARC submission requirements and conventions.
-* [`[MIGRATION.md](https://github.com/riscv/docs-spec-template/blob/main/MIGRATION.md)`](https://github.com/riscv/docs-spec-template/blob/main/MIGRATION.md) — the complete migration checklist.
-* [`[ANTORA.md](https://github.com/riscv/docs-spec-template/blob/main/ANTORA.md)`](https://github.com/riscv/docs-spec-template/blob/main/ANTORA.md) — how the PDF and HTML builds work together.
-* [`[UPGRADING.md](https://github.com/riscv/docs-spec-template/blob/main/UPGRADING.md)`](https://github.com/riscv/docs-spec-template/blob/main/UPGRADING.md) — how to adopt future template improvements.
-
+[[ARC_SUBMISSION.md](https://github.com/riscv/docs-spec-template/blob/main/ARC_SUBMISSION.md)](https://github.com/riscv/docs-spec-template/blob/main/ARC_SUBMISSION.md) — ARC submission requirements and conventions.
+[[MIGRATION.md](https://github.com/riscv/docs-spec-template/blob/main/MIGRATION.md)](https://github.com/riscv/docs-spec-template/blob/main/MIGRATION.md) — the complete migration checklist.
+[[ANTORA.md](https://github.com/riscv/docs-spec-template/blob/main/ANTORA.md)](https://github.com/riscv/docs-spec-template/blob/main/ANTORA.md) — how the PDF and HTML builds work together.
+[[UPGRADING.md](https://github.com/riscv/docs-spec-template/blob/main/UPGRADING.md)](https://github.com/riscv/docs-spec-template/blob/main/UPGRADING.md) — how to adopt future template improvements.
 Questions, concerns, and "this doesn't fit our repository because..." are all welcome. Several repositories have quirks that the generic migration process may not cover, and we'd rather hear about them before the PR is opened.
 
 Thanks,
 
-Bill Traynor (wmat@riscv.org or @wmat) and Kersten Richter (kersten@riscv.org or @kersten1)
-RISC-V Technical Team
+Bill Traynor ([wmat@riscv.org](mailto:wmat@riscv.org) or @wmat) and Kersten Richter ([kersten@riscv.org](mailto:kersten@riscv.org) or @kersten1) RISC-V Technical Team
 
 ---
 
