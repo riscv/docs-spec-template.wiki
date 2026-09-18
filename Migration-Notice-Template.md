@@ -14,7 +14,7 @@ To copy the raw Markdown rather than the rendered page, open this page's **Edit*
 
 Hello `{{REPO}}` maintainers,
 
-The RISC-V Documentation Task Group is updating specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
+The RISC-V Documentation Team is migrating the specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
 
 **The Documentation Task Group will perform the migration work for this repository.** You will receive a pull request containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to complete the required repository settings, review the PR, and approve and merge it.
 
