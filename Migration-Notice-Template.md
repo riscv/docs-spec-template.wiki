@@ -16,21 +16,19 @@ page's **Edit** view.
 
 ---
 
-**Subject / issue title:** Migrate `{{REPO}}` to the current `docs-spec-template` (ARC compliance + antora.riscv.org)
+**Subject / issue title:** Migrate `{{REPO}}` to the current `docs-spec-template` for ARC compliance
 
 Hello `{{REPO}}` maintainers,
 
 The RISC-V Documentation Task Group is bringing every specification repository
 under `riscv/*` and `riscv-non-isa/*` onto the current version of
 [`docs-spec-template`](https://github.com/riscv/docs-spec-template). This issue
-is the notice for this repository; you'll see the same text in the other repos
-in the same migration phase. Nothing is being changed without your review — the
-work arrives as a pull request you approve or reject.
+is the notice for this repository. Nothing is being changed without your review — the
+work arrives as a pull request you review and approve.
 
 ## Why this is happening
 
-Three things changed underneath the old template, and they all landed on
-specification repositories at once.
+Three things changed underneath the old template
 
 **1. ARC now rejects non-conforming submissions.** The Architecture Review
 Committee requires every spec submitted for review to be a link to a GitHub tag
@@ -48,14 +46,14 @@ After migration, a repo's lifecycle phase is a pure function of its version tag
 ratification-ready, `v1.0` ratified — so the PDF title page, the published HTML,
 and `SPEC_STATE.md` can no longer disagree with each other or with policy.
 
-**3. Specs are now published as HTML on antora.riscv.org.** The central Antora
+**3. Specs are now published as HTML on docs.riscv.org.** The central Antora
 playbook consumes each spec repo directly as a content source. The ARC Author
 Guide requires the site version and the PDF version to match exactly, which only
-works if both are generated from one source tree. The current template does
+works if both are generated from one source tree. The new template does
 exactly that: your chapters live once, in `modules/ROOT/pages/`, and feed both
-the PDF and the site.
+the PDF and the HTML site.
 
-The practical upshot for maintainers is that versioning stops being manual. Git
+The benefit for maintainers is that versioning stops being manual. Git
 tags become the single authoritative record of version, and everything else —
 the PDF filename, the title page, the revision line, the site version, the
 milestone state file — is derived from the tag at build time.
@@ -74,7 +72,7 @@ milestone state file — is derived from the tag at build time.
   from the tag, and a version bot that cuts routine `+0.01` releases for you.
   Milestone versions stay manual and maintainer-dispatched by design.
 - Your repo also publishes its own GitHub Pages copy of the site — a standalone
-  copy, not a replacement for antora.riscv.org. That's what the Pages setting
+  copy, not a replacement for docs.riscv.org. That's what the Pages setting
   under "What we need from you" is for.
 
 ## What does not change
