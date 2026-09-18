@@ -12,11 +12,11 @@ To copy the raw Markdown rather than the rendered page, open this page's **Edit*
 
 **Subject / issue title:** Migrate `{{REPO}}` to the current `docs-spec-template` for ARC compliance
 
-Hello `{{REPO}}` maintainers,
+Hello maintainers,
 
-The RISC-V Documentation Team is migrating the specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
+The RISC-V Technical Team is migrating the specification repositories under `riscv/*` and `riscv-non-isa/*` to the current version of [`[docs-spec-template](https://github.com/riscv/docs-spec-template)`](https://github.com/riscv/docs-spec-template).
 
-**The Documentation Task Group will perform the migration work for this repository.** You will receive a pull request containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to complete the required repository settings, review the PR, and approve and merge it.
+**The Documentation Task Group will perform the migration work for this repository.** You will receive a pull request (or a stacked set of pull requests) containing the changes for your team to review and approve. We will handle the repository changes and migration; we ask the maintainers to, review the PR, and approve and merge it.
 
 ## Why is this happening?
 
@@ -34,7 +34,7 @@ The result is a simpler publishing workflow: the Git tag establishes the version
 
 ## What will change in this repository?
 
-The Documentation Task Group will make the necessary changes as part of the migration. Depending on the current structure of the repository, these may include:
+The Technical Team will make the necessary changes as part of the migration. Depending on the current structure of the repository, these may include:
 
 * `scripts/release-info.sh` becomes the source of truth for the specification version and lifecycle phase, using decimal version comparison so that versions such as `v0.8` correctly sort above `v0.61`.
 * The PDF build generates an ARC-compliant filename and title page automatically, eliminating manual renaming.
@@ -77,8 +77,8 @@ Questions, concerns, and "this doesn't fit our repository because..." are all we
 
 Thanks,
 
-`{{CONTACT}}`
-RISC-V Documentation Task Group
+Bill Traynor (wmat@riscv.org or @wmat) and Kersten Richter (kersten@riscv.org or @kersten1)
+RISC-V Technical Team
 
 ---
 
@@ -86,7 +86,7 @@ RISC-V Documentation Task Group
 
 * **As a GitHub issue:** paste from "Hello" down, drop the subject line, and label it `migration` / `tooling`. Consider pinning it.
 * **As an email:** keep the subject line and add the repository URL under the greeting, since recipients won't have the issue's context.
-* **Be clear about ownership:** the Documentation Task Group performs the migration. Repository maintainers are responsible for the required repository settings and for reviewing, approving, and merging the migration PR.
+* **Be clear about ownership:** the Technical Team performs the migration. Repository maintainers are responsible for the required repository settings and for reviewing, approving, and merging the migration PR.
 * **Careful with the word "phase."** In this notice it means a *lifecycle* phase (development-complete, stabilized, etc.). The upgrade-order pages use it for migration batches. Don't let the two blur in a reply.
 * **For a repo that is documentation, not a ratification-track spec** (e.g. `riscv/docs-dev-guide`): replace the ARC paragraph and the lifecycle sentence in §2 with a note that the repo will run in **doc mode** — same build, same versioning from tags, minus the ratification layer (no Document State preface, no phase attributes, no `SPEC_STATE.md`). See the "Doc mode" section of `MIGRATION.md`.
 * **For a repo already live on antora.riscv.org from a frozen `*-antora` branch:** add a sentence saying the migration also moves its content source back to `main`, so the published site stops lagging the repo. 18 of the 35 `riscv-non-isa` repos are in this position.
