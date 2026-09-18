@@ -1,4 +1,4 @@
-# Migration runbook — spec repo to docs-spec-template
+# Migration pilot — spec repo to docs-spec-template
 
 **Status: derived from a completed migration, not a proposal.** Everything here
 was exercised on `riscv/riscv-performance-event-sampling`, the Phase 1 pilot in
