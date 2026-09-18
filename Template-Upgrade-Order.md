@@ -156,4 +156,7 @@ Personal or stale forks — confirm then archive: `riscv-isa-manual-dmitry`,
    commit-hash tags) need a tag decision before `release-info.sh` runs.
 3. `riscv-non-isa/*` is out of scope here but holds most of the central site's
    current content sources (iommu, sbi-doc, trace-spec, server-platform, brs,
-   uefi, rpmi, …). Plan an equivalent pass once Wave 1 is proven.
+   uefi, rpmi, …). That pass is now scoped in
+   [Non-ISA Template Upgrade Order](Non-ISA-Template-Upgrade-Order): 18 of its
+   35 repos are already published from frozen `*-antora` branches, and none of
+   the 35 is on T4.
