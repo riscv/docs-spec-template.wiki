@@ -1,6 +1,6 @@
 # RISC-V non-ISA org — docs-spec-template upgrade order
 
-**Status: draft for discussion.** Wave assignments are proposals based on a
+**Status: draft for discussion.** Phase assignments are proposals based on a
 repository scan, not commitments — each one needs the owning task group to
 confirm timing against its own milestones.
 
@@ -14,7 +14,7 @@ Toolchain legend (same as the ISA page):
 - **T2** — old template fork: chapter `.adoc` files at repo root, `build-pdf.yml` only
 - **X** — bespoke or generated build
 
-## Two facts that shape every wave
+## Two facts that shape every phase
 
 **1. No repository in this org is on T4.** Not one of the 35 carries
 `scripts/release-info.sh`, `validate-content-source.yml` or `version-bot.yml`.
@@ -53,19 +53,19 @@ and `index.adoc`. It therefore needs the same revert the other four got, plus
 the new layout on top; it is a cleanup, not a head start. Unmerged
 `antora-refactor` branches also linger on riscv-server-soc and riscv-iommu.
 
-## Wave 0 — prerequisite
+## Phase 0 — prerequisite
 
 | Repo | Toolchain | Note |
 |---|---|---|
 | riscv/docs-spec-template | T4 | Same blocker as the ISA page: the `nav.adoc` ↔ central `numbering_rules` line coupling must be settled before seeding anyone. |
 
-## Wave 1 — pilot
+## Phase 1 — pilot
 
 | # | Repo | Toolchain | Latest tag / site branch | Why this slot |
 |---|---|---|---|---|
 | 1 | riscv-rqsc | T3 + pre-commit | v1.0.0 · `v1.0.0-antora` | The cleanest live content source in the org: `src/` split already done, real semver tags, one site branch to retire, 9 adoc files, 2 open issues, and no refactor/revert history to unwind. Produces the worked example — and proves a `*-antora` branch can actually be retired — before the pattern is copied 17 times. |
 
-## Wave 2 — live content sources, T3, single site branch
+## Phase 2 — live content sources, T3, single site branch
 
 `src/` split already done; one `*-antora` branch to retire each. These are the
 cheapest real migrations in the org.
@@ -77,9 +77,9 @@ cheapest real migrations in the org.
 | 4 | riscv-semihosting | T3 | `1.0` · `v1.0-antora` | Carries the March revert (#76). Tag `1.0` lacks the `v` prefix — fix before `release-info.sh` runs. |
 | 5 | riscv-acpi-rimt | T3 + superseded symlink layout on `main` | v1.0.0-rc5 · `v1.0-antora` | The only repo still carrying the abandoned layout in `main`. Strip the symlinks, promote `modules/ROOT/pages/` to canonical, rebuild `src/rimt-spec.adoc` as a `leveloffset` assembler. Unratified, so a mistake costs little — but it is the same work as the other four plus a teardown, not less. |
 
-## Wave 3 — live content sources, T2, single site branch
+## Phase 3 — live content sources, T2, single site branch
 
-Same as Wave 2 plus the `src/` reorganisation, which has to land before the
+Same as Phase 2 plus the `src/` reorganisation, which has to land before the
 `modules/` mirror.
 
 | # | Repo | Toolchain | Latest tag / site branch | Note |
@@ -90,9 +90,9 @@ Same as Wave 2 plus the `src/` reorganisation, which has to land before the
 | 9 | riscv-cbqri | T2 | `varch-review` · `v1.0-antora` | Non-semver tag needs a decision before `release-info.sh`. |
 | 10 | riscv-brs | T2 | v1.0 · `v1.0-antora` | 22 adoc, 18 open issues — more in-flight churn to rebase over. |
 | 11 | riscv-server-platform | T2, legacy `build.yml` | v1.0 · `v1.0-antora` | Still on the pre-`build-pdf.yml` workflow name; needs the workflow rename too. |
-| 12 | riscv-trace-spec | T2 | `version1` · `v2.0-20250616-antora` | 34 MB tree, 31 open issues, non-semver tag, date-stamped site branch. Hardest T2 — schedule last in this wave. |
+| 12 | riscv-trace-spec | T2 | `version1` · `v2.0-20250616-antora` | 34 MB tree, 31 open issues, non-semver tag, date-stamped site branch. Hardest T2 — schedule last in this phase. |
 
-## Wave 4 — live content sources, multi-version site branches
+## Phase 4 — live content sources, multi-version site branches
 
 Each publishes several versions from several branches. `version-bot` has to
 reproduce the whole version set, so these are not one-shot migrations — treat
@@ -102,12 +102,12 @@ each as its own project.
 |---|---|---|---|---|
 | 13 | riscv-acpi-ffh | T2 | `v1.0.1-antora`, `v1.0.0-antora` | 2 versions. Carries the March revert (#23). Smallest multi-version case — use it to prove the pattern. |
 | 14 | riscv-sbi-doc | T3 | `v3.0-antora`, `v2.0-antora`, `v1.0-antora` | 3 versions, 28 adoc. Carries the March revert (#259). Current tag `vv3.0-rc2` is malformed. |
-| 15 | riscv-iommu | T3 + pre-commit | `v20260222-antora`, `20250828-antora`, `20250620-antora`, `20240911-antora`, `20230605-antora` | 5 date-stamped versions, inconsistently prefixed. 17 MB. The org's most complex version story — do it once Wave 4 is proven twice. |
+| 15 | riscv-iommu | T3 + pre-commit | `v20260222-antora`, `20250828-antora`, `20250620-antora`, `20240911-antora`, `20230605-antora` | 5 date-stamped versions, inconsistently prefixed. 17 MB. The org's most complex version story — do it once Phase 4 is proven twice. |
 
-## Wave 5 — live content sources, bespoke toolchain
+## Phase 5 — live content sources, bespoke toolchain
 
 Published today, but with no template lineage to upgrade from. Each needs a
-plan of its own before it gets a wave slot.
+plan of its own before it gets a phase slot.
 
 | # | Repo | Toolchain | Note |
 |---|---|---|---|
@@ -115,10 +115,10 @@ plan of its own before it gets a wave slot.
 | 17 | riscv-elf-psabi-doc | X — no `docs-resources` submodule, legacy `build.yml` + artifact-reaper workflow | 92 open issues, 10 MB, heavy external contributor traffic. Most disruptive rebase in the org. |
 | 18 | riscv-rvv-intrinsic-doc | X — no Makefile | 182 adoc files **generated** by `generator.yml`; 141 MB. The generator has to emit the `modules/` layout, so this is a generator change, not a repo migration. |
 
-## Wave 6 — not yet on the site, T3
+## Phase 6 — not yet on the site, T3
 
 No `*-antora` branch, no site presence — so no bespoke branch to retire and no
-drift to stop. Lower urgency than Waves 2–5 despite being structurally closer.
+drift to stop. Lower urgency than Phases 2–5 despite being structurally closer.
 The four Vale-linted repos are the cleanest starting point.
 
 | # | Repo | Toolchain | Latest tag | Note |
@@ -134,7 +134,7 @@ The four Vale-linted repos are the cleanest starting point.
 | 27 | riscv-asm-manual | T3 + pre-commit, no `dependencies/` | v0.0.1 | Not template-generated. Manual, not a spec — candidate for template "doc" mode. |
 | 28 | riscv-c-api-doc | T3 + pre-commit, no `dependencies/` | `v0.0.1-pre.b8d7880` | Not template-generated. Commit-hash tag. Also "doc" mode. |
 
-## Wave 7 — not yet on the site, T2
+## Phase 7 — not yet on the site, T2
 
 | # | Repo | Toolchain | Latest tag | Note |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@ The four Vale-linted repos are the cleanest starting point.
 | riscv-server-soc-ts | Test suite for Server SoC. Template-generated, but carries no specification source. |
 | .github | Org profile metadata. |
 
-## Cross-cutting work, per wave
+## Cross-cutting work, per phase
 
 1. **Retiring a `*-antora` branch is a playbook change, not just a repo
    change.** Each migrated repo needs its `content.sources` entry in
@@ -161,18 +161,18 @@ The four Vale-linted repos are the cleanest starting point.
    `chapters: {start, end}` are **line numbers in that repo's `nav.adoc`**, not
    chapter numbers. Derive them from the PDF and translate at merge time. Then
    promote to prod.
-2. **The multi-version repos (Wave 4) need a version-set decision first.**
+2. **The multi-version repos (Phase 4) need a version-set decision first.**
    `riscv-iommu` alone publishes 5 versions across inconsistently prefixed
    date-stamped branches. Agree what the site should show before migrating,
    rather than mechanically reproducing what is there.
 3. **Tag hygiene blocks `release-info.sh` in at least 9 repos**: `vv0.6`,
    `vv0.0.7`, `vv3.0-rc2`, `v.01`, `varch-review`, `vDraft`, `version1`,
    `v0.0.1-pre.b8d7880`, and the unprefixed `1.0` / `1.0.0`. Each needs an
-   owner decision before its wave starts.
+   owner decision before its phase starts.
 4. **Three repos are manuals or guides, not specifications**
    (riscv-asm-manual, riscv-c-api-doc, riscv-toolchain-conventions). They
    should land in the template's "doc" mode once that exists, not in spec mode
-   — don't schedule them into a spec wave by default.
+   — don't schedule them into a spec phase by default.
 5. **Don't re-land the symlink layout.** Five repos were taken through it in
    March 2026 and four were reverted. Before migrating any repo, check for
    `120000` entries under `modules/ROOT/pages/` and for a stale

@@ -1,6 +1,6 @@
 # RISC-V org — docs-spec-template upgrade order
 
-**Status: draft for discussion.** Wave assignments are proposals based on a
+**Status: draft for discussion.** Phase assignments are proposals based on a
 repository scan, not commitments — each one needs the owning task group to
 confirm timing against its own milestones.
 
@@ -16,16 +16,16 @@ Toolchain legend:
 - **ISA** — ISA-manual pipeline: `isa-build.yml`, `merge-and-release.yml`, its own `antora.yml`
 - **X** — bespoke or generated build
 
-## Wave 0 — toolchain (must land before anything else)
+## Phase 0 — toolchain (must land before anything else)
 
 | # | Repo | Toolchain | Note |
 |---|---|---|---|
 | — | docs-spec-template | T4 | The template. Fix the `nav.adoc` ↔ central `numbering_rules` drift (playbook says lines 7–8; `main` nav has chapters at 16–17) before seeding anyone. |
-| — | docs-resources | — | Shared submodule: fonts, themes, `global-config.adoc`. Unblocks every wave. |
+| — | docs-resources | — | Shared submodule: fonts, themes, `global-config.adoc`. Unblocks every phase. |
 | — | docs-dev-guide | T4 | Already on the template; doubles as the authoring docs migrators read. |
-| — | fake-spec, spec-template-test, template-guinea-pig, template-pippin | T4 | Sandboxes. Rehearse each wave's steps here first. |
+| — | fake-spec, spec-template-test, template-guinea-pig, template-pippin | T4 | Sandboxes. Rehearse each phase's steps here first. |
 
-## Wave 1 — pilots (T3, active, unratified, small)
+## Phase 1 — pilots (T3, active, unratified, small)
 
 | # | Repo | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Toolchain legend:
 | 2 | riscv-memory-tagging | T3, 7 `src/` adoc | 2026-08-20 · v0.5.0 | First repo maintained by someone outside the docs team — the real test of `MIGRATION.md`. Uses `cite:` ×6 with its own `mte.bib`, so it exercises `asamBibliography`. |
 | 3 | riscv-spec-barrier | T3 + Vale, 6 `src/` adoc | 2026-05-25 · no tags | Tiny, already Vale-linted. Covers the "no tags yet" path that the other two can't. |
 
-## Wave 2 — already published from a hand-rolled `-antora` branch
+## Phase 2 — already published from a hand-rolled `-antora` branch
 
 These already appear on antora.riscv.org via bespoke branches. Migrating them
 retires those branches and puts the site version under `version-bot`.
@@ -45,23 +45,23 @@ retires those branches and puts the site version under `version-bot`.
 | 6 | riscv-plic-spec | T2, 5 root adoc | `v1.0.0-antora` | Published and ratified at 1.0; migration is mostly restructuring, no release pressure. |
 | 7 | riscv-debug-spec | T2 + generators, 13 root adoc | `v1.0-antora` | Published, high traffic (529 stars), but has C/Python register generators in the build. Budget real time. |
 
-## Wave 3 — active T3 forks, unratified
+## Phase 3 — active T3 forks, unratified
 
 | # | Repo | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|
 | 8 | riscv-pqc | T3, 6 `src/` adoc | 2026-09-16 · v0.1 | Early in its lifecycle — migrating now means every release it ever ships is ARC-compliant. |
 | 9 | riscv-high-assurance-cryptography | T3, 15 `src/` adoc | 2026-09-17 · v0.7.1 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
-| 10 | composable-custom-extensions | T3, 17 `src/` adoc | 2026-08-19 · no tags | Active, no tags yet, so no tag-continuity risk. Largest Wave 3 content set. |
-| 11 | riscv-fast-interrupt | T3, 6 `src/` adoc | 2026-09-15 · v0.20 | 300 stars and 85 commits/yr, but: default branch is `master`, uses `bytefield`, ships assembly handlers, ~100 minutes PDFs and a separate test plan. Do it only after Waves 1–2 prove the process. |
+| 10 | composable-custom-extensions | T3, 17 `src/` adoc | 2026-08-19 · no tags | Active, no tags yet, so no tag-continuity risk. Largest Phase 3 content set. |
+| 11 | riscv-fast-interrupt | T3, 6 `src/` adoc | 2026-09-15 · v0.20 | 300 stars and 85 commits/yr, but: default branch is `master`, uses `bytefield`, ships assembly handlers, ~100 minutes PDFs and a separate test plan. Do it only after Phases 1–2 prove the process. |
 | 12 | sig-functional-safety-whitepaper | T3, 23 `src/` adoc | 2026-09-07 · v1.0.0-prerelease | Whitepaper, not a spec — ARC milestones don't apply, so confirm which template mode it should use ("doc" mode). |
 | 13 | riscv-ame | X (`.erb` generated from riscv-unified-db) | 2026-07-01 | Content is generated, not authored. Needs a decision on how generation and the page split coexist before any migration. |
 | 14 | riscv-security-model | X (`build-pdf.yml`, `specification/` dir, no Makefile) | 2026-09-17 | Very active (62 commits/yr) but doesn't follow the template layout at all. Effectively a re-seed. |
 | 15 | riscv-spmp | X (`Makefile.include`, multi-spec dirs) | 2026-09-01 · v1.0.0-rc5 | Builds several specs from one repo — the template assumes one. Resolve that first. |
 
-## Wave 4 — active T2 (root-level chapters), unratified
+## Phase 4 — active T2 (root-level chapters), unratified
 
 Each needs a file restructure into `modules/ROOT/pages/` plus the template
-scaffolding, so they're slower than Wave 3 per repo.
+scaffolding, so they're slower than Phase 3 per repo.
 
 | # | Repo | Last push / latest tag | Note |
 |---|---|---|---|
@@ -76,7 +76,7 @@ scaffolding, so they're slower than Wave 3 per repo.
 | 24 | riscv-smbios | 2026-03-07 · v1.0 | Small (6 root files), ratified, low churn. |
 | 25 | riscv-crypto | 2026-03-07 | No `docs-resources`; bespoke `vector_build-pdf.yml` plus RTL/Sail/test trees. Doc portion only. |
 
-## Wave 5 — ratified or dormant T2/T3 (lowest value, do opportunistically)
+## Phase 5 — ratified or dormant T2/T3 (lowest value, do opportunistically)
 
 The versioning policy is forward-looking, so these gain nothing until they cut
 another release. Migrate when a TG reopens one.
@@ -94,7 +94,7 @@ another release. Migrate when a TG reopens one.
 | 34 | riscv-bitmanip | — | X, last touched 2024 |
 | 35 | riscv-cfi | v1.0 | T3 — **archive instead**; its own description says it's folded into the ISA manual |
 
-## Wave 6 — ISA-manual family (policy decision, not a migration)
+## Phase 6 — ISA-manual family (policy decision, not a migration)
 
 These already build with `isa-build.yml` + their own `antora.yml` and are
 published through a different path. Decide whether they adopt the template at
@@ -120,7 +120,7 @@ all before scheduling any of them.
 | 51 | ft-trigger-delegation | isa-build, no `antora.yml`. |
 | 52 | riscv-timing-fences | isa-build, no `antora.yml`. |
 
-## Wave 7 — other document repos, separate track
+## Phase 7 — other document repos, separate track
 
 | # | Repo | Note |
 |---|---|---|
@@ -146,7 +146,7 @@ Tooling, dashboards, websites and datasets: `adm-csc-rvcap-upload`,
 Personal or stale forks — confirm then archive: `riscv-isa-manual-dmitry`,
 `kersten2`.
 
-## Cross-cutting work, per wave
+## Cross-cutting work, per phase
 
 1. Every migrated repo needs a `content.sources` entry **and** a
    `numbering_rules` entry in `riscv-admin/antora-dev.riscv.org`, then prod.
