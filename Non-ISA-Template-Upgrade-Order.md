@@ -30,25 +30,28 @@ site silently drifts from the source of truth after every merge. Retiring them
 is the point of this migration, which is why they are ordered first here —
 the reverse of the ISA page, where most repos were not yet published.
 
-Only **riscv-acpi-rimt** has `antora.yml` + `modules/ROOT/` on `main` today.
-
-### Prior attempt, reverted
+### The superseded symlink layout
 
 An "Antora refactor" was merged into `main` across four repos on 2026-03-19 and
-subsequently reverted; the `revert-*-antora-refactor` branches are still
-present and `main` carries no `antora.yml` in any of them.
+then reverted, because the project moved to a different layout. Both layouts
+keep exactly one copy of each chapter; they disagree on which tree owns it.
 
-| Repo | PR | Revert branch |
+| | Superseded (March 2026) | Current template |
 |---|---|---|
-| riscv-semihosting | #76 | `revert-76-antora-refactor` |
-| riscv-acpi-ffh | #23 | `revert-23-antora-refactor` |
-| riscv-rpmi | #155 | `revert-155-antora-refactor` |
-| riscv-sbi-doc | #259 | `revert-259-antora-refactor` |
+| Canonical content | `src/*.adoc` | `modules/ROOT/pages/*.adoc` |
+| Other tree | `modules/ROOT/pages/*` are **symlinks** into `src/` (git mode `120000`) | `src/<spec>.adoc` is a PDF-only assembler |
+| Mechanism | filesystem symlink | `include::../modules/ROOT/pages/x.adoc[leveloffset=+1]` |
 
-**Establish why these were reverted before scheduling Wave 2.** If the cause was
-structural rather than incidental, it invalidates the wave ordering below.
-(`antora-refactor` branches also exist on riscv-acpi-rimt, riscv-server-soc and
-riscv-iommu without a matching revert.)
+Reverted: riscv-semihosting (#76), riscv-acpi-ffh (#23), riscv-rpmi (#155),
+riscv-sbi-doc (#259). The `revert-*-antora-refactor` branches are still present,
+and `main` carries no `antora.yml` in any of the four.
+
+**riscv-acpi-rimt is the one repo still on the superseded layout** — on `main`
+*and* on the `v1.0-antora` branch the live site consumes. Its ten
+`modules/ROOT/pages/` entries are symlinks into `src/`, except `copyright.adoc`
+and `index.adoc`. It therefore needs the same revert the other four got, plus
+the new layout on top; it is a cleanup, not a head start. Unmerged
+`antora-refactor` branches also linger on riscv-server-soc and riscv-iommu.
 
 ## Wave 0 — prerequisite
 
@@ -56,11 +59,11 @@ riscv-iommu without a matching revert.)
 |---|---|---|
 | riscv/docs-spec-template | T4 | Same blocker as the ISA page: the `nav.adoc` ↔ central `numbering_rules` line coupling must be settled before seeding anyone. |
 
-## Wave 1 — pilot (already refactored on `main`)
+## Wave 1 — pilot
 
 | # | Repo | Toolchain | Latest tag / site branch | Why this slot |
 |---|---|---|---|---|
-| 1 | riscv-acpi-rimt | T3 + `antora.yml` + `modules/ROOT/` (17 files) | v1.0.0-rc5 · `v1.0-antora` | The only repo in the org with the dual-source layout already on `main`. Finishing it to T4 produces the worked example — and proves the `-antora` branch can actually be retired — before the pattern is copied 17 times. Unratified, so a mistake costs little. |
+| 1 | riscv-rqsc | T3 + pre-commit | v1.0.0 · `v1.0.0-antora` | The cleanest live content source in the org: `src/` split already done, real semver tags, one site branch to retire, 9 adoc files, 2 open issues, and no refactor/revert history to unwind. Produces the worked example — and proves a `*-antora` branch can actually be retired — before the pattern is copied 17 times. |
 
 ## Wave 2 — live content sources, T3, single site branch
 
@@ -69,10 +72,10 @@ cheapest real migrations in the org.
 
 | # | Repo | Toolchain | Latest tag / site branch | Note |
 |---|---|---|---|---|
-| 2 | riscv-rqsc | T3 + pre-commit | v1.0.0 · `v1.0.0-antora` | Small, clean, semver tags. No revert history. |
-| 3 | riscv-server-soc | T3 + pre-commit | v1.0 · `v1.0-antora` | Has an unmerged `antora-refactor` branch to reconcile or drop. |
-| 4 | riscv-rpmi | T3 | v1.0 · `v1.0-antora` | 29 adoc files. Reverted in March (#155) — see above. |
-| 5 | riscv-semihosting | T3 | `1.0` · `v1.0-antora` | Reverted in March (#76). Tag `1.0` lacks the `v` prefix — fix before `release-info.sh` runs. |
+| 2 | riscv-server-soc | T3 + pre-commit | v1.0 · `v1.0-antora` | Has an unmerged `antora-refactor` branch (superseded layout) to close or delete first. |
+| 3 | riscv-rpmi | T3 | v1.0 · `v1.0-antora` | 29 adoc files. Carries the March revert (#155), so the symlink layout has to stay out. |
+| 4 | riscv-semihosting | T3 | `1.0` · `v1.0-antora` | Carries the March revert (#76). Tag `1.0` lacks the `v` prefix — fix before `release-info.sh` runs. |
+| 5 | riscv-acpi-rimt | T3 + superseded symlink layout on `main` | v1.0.0-rc5 · `v1.0-antora` | The only repo still carrying the abandoned layout in `main`. Strip the symlinks, promote `modules/ROOT/pages/` to canonical, rebuild `src/rimt-spec.adoc` as a `leveloffset` assembler. Unratified, so a mistake costs little — but it is the same work as the other four plus a teardown, not less. |
 
 ## Wave 3 — live content sources, T2, single site branch
 
@@ -97,8 +100,8 @@ each as its own project.
 
 | # | Repo | Toolchain | Site branches | Note |
 |---|---|---|---|---|
-| 13 | riscv-acpi-ffh | T2 | `v1.0.1-antora`, `v1.0.0-antora` | 2 versions. Reverted in March (#23). Smallest multi-version case — use it to prove the pattern. |
-| 14 | riscv-sbi-doc | T3 | `v3.0-antora`, `v2.0-antora`, `v1.0-antora` | 3 versions, 28 adoc. Reverted in March (#259). Current tag `vv3.0-rc2` is malformed. |
+| 13 | riscv-acpi-ffh | T2 | `v1.0.1-antora`, `v1.0.0-antora` | 2 versions. Carries the March revert (#23). Smallest multi-version case — use it to prove the pattern. |
+| 14 | riscv-sbi-doc | T3 | `v3.0-antora`, `v2.0-antora`, `v1.0-antora` | 3 versions, 28 adoc. Carries the March revert (#259). Current tag `vv3.0-rc2` is malformed. |
 | 15 | riscv-iommu | T3 + pre-commit | `v20260222-antora`, `20250828-antora`, `20250620-antora`, `20240911-antora`, `20230605-antora` | 5 date-stamped versions, inconsistently prefixed. 17 MB. The org's most complex version story — do it once Wave 4 is proven twice. |
 
 ## Wave 5 — live content sources, bespoke toolchain
@@ -170,4 +173,8 @@ The four Vale-linted repos are the cleanest starting point.
    (riscv-asm-manual, riscv-c-api-doc, riscv-toolchain-conventions). They
    should land in the template's "doc" mode once that exists, not in spec mode
    — don't schedule them into a spec wave by default.
-5. **Confirm the March 2026 revert cause before Wave 2.** See above.
+5. **Don't re-land the symlink layout.** Five repos were taken through it in
+   March 2026 and four were reverted. Before migrating any repo, check for
+   `120000` entries under `modules/ROOT/pages/` and for a stale
+   `antora-refactor` branch — `git ls-tree -r <ref> | grep ^120000` — and
+   remove both. Only riscv-acpi-rimt still ships them.
