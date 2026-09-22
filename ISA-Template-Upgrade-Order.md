@@ -36,7 +36,7 @@ Status legend (migration status, maintained as work proceeds):
 
 | # | Repo | Status | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|---|
-| 1 | riscv-performance-event-sampling | Not started | T3, 6 `src/` adoc | 2026-04-28 · v0.6.0 | Closest to the template (Makefile differs ~120 lines). Real semver tags exercise `release-info.sh`. wavedrom ×12 + latexmath test the site extensions. Low churn, 2 open PRs. Caveat: `body.adoc` holds 3 PDF chapters, so the page split must follow PDF chapter boundaries. |
+| 1 | riscv-performance-event-sampling | In Progress | T3, 6 `src/` adoc | 2026-04-28 · v0.6.0 | Closest to the template (Makefile differs ~120 lines). Real semver tags exercise `release-info.sh`. wavedrom ×12 + latexmath test the site extensions. Low churn, 2 open PRs. Caveat: `body.adoc` holds 3 PDF chapters, so the page split must follow PDF chapter boundaries. |
 | 2 | riscv-memory-tagging | Not started | T3, 7 `src/` adoc | 2026-08-20 · v0.5.0 | First repo maintained by someone outside the docs team — the real test of `MIGRATION.md`. Uses `cite:` ×6 with its own `mte.bib`, so it exercises `asamBibliography`. |
 | 3 | riscv-spec-barrier | Not started | T3 + Vale, 6 `src/` adoc | 2026-05-25 · no tags | Tiny, already Vale-linted. Covers the "no tags yet" path that the other two can't. |
 
@@ -57,7 +57,7 @@ retires those branches and puts the site version under `version-bot`.
 | # | Repo | Status | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|---|
 | 8 | riscv-pqc | Not started | T3, 6 `src/` adoc | 2026-09-16 · v0.1 | Early in its lifecycle — migrating now means every release it ever ships is ARC-compliant. |
-| 9 | riscv-high-assurance-cryptography | Not started | T3, 15 `src/` adoc | 2026-09-17 · v0.7.1 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
+| 9 | riscv-high-assurance-cryptography | In Progress | T3, 15 `src/` adoc | 2026-09-17 · v0.7.1 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
 | 10 | composable-custom-extensions | Not started | T3, 17 `src/` adoc | 2026-08-19 · no tags | Active, no tags yet, so no tag-continuity risk. Largest Phase 3 content set. |
 | 11 | riscv-fast-interrupt | Not started | T3, 6 `src/` adoc | 2026-09-15 · v0.20 | 300 stars and 85 commits/yr, but: default branch is `master`, uses `bytefield`, ships assembly handlers, ~100 minutes PDFs and a separate test plan. Do it only after Phases 1–2 prove the process. |
 | 12 | sig-functional-safety-whitepaper | Not started | T3, 23 `src/` adoc | 2026-09-07 · v1.0.0-prerelease | Whitepaper, not a spec — ARC milestones don't apply, so confirm which template mode it should use ("doc" mode). |
@@ -110,7 +110,7 @@ all before scheduling any of them.
 | # | Repo | Status | Note |
 |---|---|---|---|
 | 36 | riscv-isa-manual | Blocked | The source of the pattern; 4817 stars, on the central site under three version branches. |
-| 37 | riscv-cheri | Blocked | Large, active, own `Makefile.cheri`. |
+| 37 | riscv-cheri | In Progress - awaiting ratification | Large, active, own `Makefile.cheri`. |
 | 38 | riscv-attached-matrix-extension | Blocked | Active, v0.51. |
 | 39 | integrated-matrix-extension | Blocked | Active, v0.9.0. |
 | 40 | riscv-vme | Blocked | Active. |
