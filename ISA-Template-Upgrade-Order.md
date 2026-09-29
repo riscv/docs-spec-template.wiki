@@ -37,7 +37,7 @@ Status legend (migration status, maintained as work proceeds):
 | # | Repo | Status | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|---|
 | 1 | [riscv-performance-event-sampling](https://github.com/riscv/riscv-performance-event-sampling) | Done | T3, 6 `src/` adoc | 2026-04-28 · v0.6.0 | Closest to the template (Makefile differs ~120 lines). Real semver tags exercise `release-info.sh`. wavedrom ×12 + latexmath test the site extensions. Low churn, 2 open PRs. Caveat: `body.adoc` holds 3 PDF chapters, so the page split must follow PDF chapter boundaries. |
-| 2 | [riscv-memory-tagging](https://github.com/riscv/riscv-memory-tagging) | Not started | T3, 7 `src/` adoc | 2026-08-20 · v0.5.0 | First repo maintained by someone outside the docs team — the real test of `MIGRATION.md`. Uses `cite:` ×6 with its own `mte.bib`, so it exercises `asamBibliography`. |
+| 2 | [riscv-memory-tagging](https://github.com/riscv/riscv-memory-tagging) | In Progress | T3, 7 `src/` adoc | 2026-08-20 · v0.5.0 | First repo maintained by someone outside the docs team — the real test of `MIGRATION.md`. Uses `cite:` ×6 with its own `mte.bib`, so it exercises `asamBibliography`. |
 | 3 | [riscv-spec-barrier](https://github.com/riscv/riscv-spec-barrier) | In progress | T3 + Vale, 6 `src/` adoc | 2026-05-25 · no tags | Tiny, already Vale-linted. Covers the "no tags yet" path that the other two can't. |
 
 ## Phase 2 — already published from a hand-rolled `-antora` branch
