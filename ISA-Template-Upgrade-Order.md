@@ -57,7 +57,7 @@ retires those branches and puts the site version under `version-bot`.
 | # | Repo | Status | Toolchain | Last push / latest tag | Why this slot |
 |---|---|---|---|---|---|
 | 8 | [riscv-pqc](https://github.com/riscv/riscv-pqc) | Not started | T3, 6 `src/` adoc | 2026-09-16 · v0.1 | Early in its lifecycle — migrating now means every release it ever ships is ARC-compliant. |
-| 9 | [riscv-high-assurance-cryptography](https://github.com/riscv/riscv-high-assurance-cryptography) | Complete | T3, 15 `src/` adoc | 2026-09-17 · v0.6 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
+| 9 | [riscv-high-assurance-cryptography](https://github.com/riscv/riscv-high-assurance-cryptography) | Done | T3, 15 `src/` adoc | 2026-09-17 · v0.6 | Very active, versioned sensibly, pre-1.0. Larger content set, plus a `kat.yml` workflow to preserve. |
 | 10 | [composable-custom-extensions](https://github.com/riscv/composable-custom-extensions) | Not started | T3, 17 `src/` adoc | 2026-08-19 · no tags | Active, no tags yet, so no tag-continuity risk. Largest Phase 3 content set. |
 | 11 | [riscv-fast-interrupt](https://github.com/riscv/riscv-fast-interrupt) | Not started | T3, 6 `src/` adoc | 2026-09-15 · v0.20 | 300 stars and 85 commits/yr, but: default branch is `master`, uses `bytefield`, ships assembly handlers, ~100 minutes PDFs and a separate test plan. Do it only after Phases 1–2 prove the process. |
 | 12 | [sig-functional-safety-whitepaper](https://github.com/riscv/sig-functional-safety-whitepaper) | Not started | T3, 23 `src/` adoc | 2026-09-07 · v1.0.0-prerelease | Whitepaper, not a spec — ARC milestones don't apply, so confirm which template mode it should use ("doc" mode). |
