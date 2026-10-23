@@ -22,6 +22,7 @@ Status legend (migration status, maintained as work proceeds):
 - **Blocked** — waiting on a decision or prerequisite named in the Note
 - **Done** — on T4 and published from the template-managed branch
 - **No action** — not a documentation repo
+- **Hold** - a ratifed spec repo with 
 
 ## Phase 0 — toolchain (must land before anything else)
 
@@ -48,7 +49,7 @@ retires those branches and puts the site version under `version-bot`.
 | # | Repo | Status | Toolchain | Site branch today | Why this slot |
 |---|---|---|---|---|---|
 | 4 | [riscv-glossary](https://github.com/riscv/riscv-glossary) | In progress | T3 + Vale | `antora-refactor` (dev only) | Half-migrated already, 5 `src/` files, active. Finish it rather than leave a third pattern in the org. |
-| 5 | [riscv-aia](https://github.com/riscv/riscv-aia) | Not started | T3, 13 `src/` adoc | `v20250312-antora` | Published, moderately active, clean `src/` layout. |
+| 5 | [riscv-aia](https://github.com/riscv/riscv-aia) | Hold | T3, 13 `src/` adoc | `v20250312-antora` | Published, moderately active, clean `src/` layout. |
 | 6 | [riscv-plic-spec](https://github.com/riscv/riscv-plic-spec) | Not started | T2, 5 root adoc | `v1.0.0-antora` | Published and ratified at 1.0; migration is mostly restructuring, no release pressure. |
 | 7 | [riscv-debug-spec](https://github.com/riscv/riscv-debug-spec) | Not started | T2 + generators, 13 root adoc | `v1.0-antora` | Published, high traffic (529 stars), but has C/Python register generators in the build. Budget real time. |
 
